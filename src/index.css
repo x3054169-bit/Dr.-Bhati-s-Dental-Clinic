@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+
+  /* Color Palette */
+  --color-brand-primary: #1A1A1A; /* Dark Primary */
+  --color-brand-accent: #E9EF9F;  /* Pale Yellow/Lime - Hero & CTA BG */
+  --color-brand-warm: #FCFAF7;    /* Warm Off-White - Base BG */
+  --color-brand-blue: #A8C9F0;    /* Soft Blue - Testimonials BG */
+  --color-brand-pink: #F2D5D5;    /* Soft Pink - Card BG */
+  --color-brand-green: #D5F2D5;   /* Soft Green - Card BG */
+  --color-brand-beige: #F2E8D5;   /* Soft Beige - Card BG */
+  --color-brand-ink: #1A1A1A;     /* Primary Text */
+  --color-brand-muted: rgba(26, 26, 26, 0.6); /* Secondary Text */
+
+  /* Spacing & Radius */
+  --radius-section: 3rem;
+  --radius-card: 2rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-warm text-brand-ink font-sans antialiased selection:bg-brand-accent/50;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif font-medium tracking-tight leading-[1.1];
+  }
+
+  section {
+    @apply py-24 md:py-32; /* High whitespace between sections */
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-primary text-brand-warm px-8 py-4 rounded-full font-bold text-lg 
+           hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 
+           shadow-xl shadow-brand-primary/10 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-brand-primary text-brand-primary px-6 py-2.5 rounded-full 
+           text-sm font-semibold hover:bg-brand-primary hover:text-brand-warm 
+           transition-all duration-300 flex items-center gap-2;
+  }
+
+  .card-premium {
+    @apply p-10 rounded-[2.5rem] border border-brand-primary/5 
+           shadow-xl shadow-brand-primary/5 hover:shadow-2xl hover:shadow-brand-primary/10 
+           transition-all duration-500;
+  }
+
+  .micro-label {
+    @apply text-[10px] uppercase tracking-[0.2em] font-bold text-brand-primary/60;
+  }
+}
+
+/* Custom Utilities */
+.marquee-container {
+  @apply overflow-hidden whitespace-nowrap relative;
+}
+
+.marquee-content {
+  @apply inline-block;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.glass-nav {
+  @apply fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-4xl 
+         bg-white/80 backdrop-blur-md border border-brand-primary/5 
+         rounded-full px-6 py-3 shadow-2xl shadow-brand-primary/5;
+}
